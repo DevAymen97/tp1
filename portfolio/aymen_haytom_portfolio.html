@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio et CV personnel de Aymen Haytom – Étudiant en Data Engineering" />
+  <title>Aymen Haytom – Data Engineering</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design system ──────────────────────────────────────── */
+    :root {
+      --bg:          #0d0f14;
+      --surface:     #141720;
+      --surface2:    #1c2030;
+      --border:      rgba(255,255,255,.07);
+      --accent:      #4fffb0;
+      --accent-dim:  #2dd68a;
+      --text:        #e8eaf0;
+      --muted:       #7a8099;
+      --heading:     #ffffff;
+      --radius:      14px;
+      --transition:  .25s cubic-bezier(.4,0,.2,1);
+      --shadow:      0 8px 40px rgba(0,0,0,.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Scrollbar ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+
+    /* ── Background texture ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 70% 10%, rgba(78,255,176,.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(78,255,176,.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Navigation ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(13,15,20,.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: .85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: .02em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Main container ─────────────────────────────────────── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Section base ───────────────────────────────────────── */
+    section {
+      padding: 6rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--heading);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--heading);
+      margin-bottom: 2.5rem;
+      line-height: 1.15;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: .4rem;
+    }
+
+    h4 { font-size: 1rem; font-weight: 500; color: var(--text); }
+
+    /* ── Header / Hero ──────────────────────────────────────── */
+    header {
+      padding-top: 9rem;
+      padding-bottom: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      color: var(--accent);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .6s .1s forwards;
+    }
+
+    .hero-title {
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-top: 1.2rem;
+      max-width: 52ch;
+      opacity: 0;
+      animation: fadeUp .6s .3s forwards;
+    }
+
+    .hero-subtitle strong { color: var(--accent); font-weight: 500; }
+
+    .hero-cta {
+      margin-top: 2.2rem;
+      opacity: 0;
+      animation: fadeUp .6s .4s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.8rem;
+      background: var(--accent);
+      color: #0d0f14;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--accent-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(78,255,176,.2);
+    }
+
+    .hero-avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 8px rgba(78,255,176,.08), var(--shadow);
+      opacity: 0;
+      animation: fadeIn .8s .5s forwards;
+    }
+
+    /* ── About ──────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 340px;
+      border-radius: var(--radius);
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .highlight { color: var(--accent); }
+
+    /* ── Skills ─────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(78,255,176,.1);
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(78,255,176,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+      font-weight: 500;
+      flex-shrink: 0;
+      letter-spacing: -.02em;
+    }
+
+    .skill-name {
+      font-weight: 500;
+      color: var(--text);
+      font-size: .95rem;
+    }
+
+    /* ── Formation (Table) ──────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .97rem;
+    }
+
+    thead {
+      background: var(--surface2);
+    }
+
+    thead th {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+
+    tbody td {
+      padding: 1.1rem 1.5rem;
+      vertical-align: middle;
+    }
+
+    .td-year {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+
+    /* ── Experience / Projects ──────────────────────────────── */
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(78,255,176,.1);
+    }
+
+    .project-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .project-desc {
+      font-size: .93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      list-style: none;
+    }
+
+    .project-tags li {
+      background: rgba(78,255,176,.08);
+      color: var(--accent);
+      border-radius: 4px;
+      padding: .15rem .55rem;
+      font-size: .72rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .04em;
+    }
+
+    /* ── Contact ────────────────────────────────────────────── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem;
+      max-width: 660px;
+    }
+
+    .contact-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-items li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      min-width: 70px;
+    }
+
+    .contact-items a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .97rem;
+      transition: opacity var(--transition), text-decoration-color var(--transition);
+      text-underline-offset: 3px;
+    }
+
+    .contact-items a:hover { opacity: .75; text-decoration: underline; }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .footer-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--heading);
+    }
+
+    .footer-copy {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .footer-copy span { color: var(--accent); }
+
+    /* ── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── Divider line ───────────────────────────────────────── */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { gap: 1.1rem; }
+      .nav-links a { font-size: .78rem; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-avatar { width: 140px; height: 140px; margin: 0 auto; }
+
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo { max-width: 260px; margin: 0 auto; }
+
+      .contact-box { padding: 2rem 1.5rem; }
+
+      section { padding: 4.5rem 0 3rem; }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links { gap: .7rem; }
+      .hero-grid { padding: 0 1.2rem; }
+      main { padding: 0 1.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <nav aria-label="Navigation principale">
+    <div class="nav-inner">
+      <a href="#accueil" class="nav-logo" aria-label="Retour à l'accueil">AH</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="accueil" aria-label="Section d'accueil">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="hero-eyebrow" aria-hidden="true">// Portfolio &amp; CV personnel</p>
+        <h1 class="hero-title">Aymen<br>Haytom</h1>
+        <p class="hero-subtitle">
+          <strong>Étudiant en Data Engineering</strong> — passionné par la donnée,
+          l'ingénierie logicielle et les technologies web modernes. Prêt à transformer
+          les données en valeur réelle.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn">Me contacter</a>
+        </div>
+      </div>
+      <img
+        src="picc.jpeg"
+        alt="Photo de profil de Aymen Haytom, étudiant en Data Engineering"
+        class="hero-avatar"
+        width="200"
+        height="200"
+      />
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main>
+
+    <!-- ─── À PROPOS ─── -->
+    <section id="apropos" aria-labelledby="apropos-titre">
+      <p class="section-tag">01 / À propos</p>
+      <h2 id="apropos-titre">Qui suis-je ?</h2>
+      <div class="about-grid">
+        <img
+          src="picc.jpeg"
+          alt="Portrait de Aymen Haytom souriant, étudiant en informatique à la Faculté Polydisciplinaire de Sidi Bennour"
+          class="about-photo"
+          width="340"
+          height="425"
+        />
+        <div class="about-text">
+          <div class="divider" aria-hidden="true"></div>
+          <p>
+            Je suis <span class="highlight">Aymen Haytom</span>, étudiant en informatique,
+            profondément passionné par l'univers du numérique et de la donnée.
+            Mon parcours académique m'a permis de construire une base solide en algorithmique,
+            programmation et systèmes d'information.
+          </p>
+          <p>
+            J'aime tout particulièrement le <span class="highlight">développement logiciel</span>,
+            la conception de <span class="highlight">bases de données</span> efficaces, et les
+            <span class="highlight">technologies web</span>. Ces domaines me permettent de combiner
+            rigueur technique et créativité.
+          </p>
+          <p>
+            Mon objectif est de développer mes compétences en
+            <span class="highlight">ingénierie des données</span> et de contribuer à des projets
+            ambitieux où la technologie crée un impact concret. Je suis curieux, autonome et
+            toujours en quête d'apprentissage.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── COMPÉTENCES ─── -->
+    <section id="competences" aria-labelledby="competences-titre">
+      <p class="section-tag">02 / Compétences</p>
+      <h2 id="competences-titre">Technologies &amp; Outils</h2>
+      <ul class="skills-grid" role="list">
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">C++</div>
+          <span class="skill-name">C++</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">HTML</div>
+          <span class="skill-name">HTML5</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">CSS</div>
+          <span class="skill-name">CSS3</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">Java</div>
+          <span class="skill-name">Java</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">SQL</div>
+          <span class="skill-name">SQL / MySQL</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">LNX</div>
+          <span class="skill-name">Linux</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">NET</div>
+          <span class="skill-name">Réseaux informatiques</span>
+        </li>
+
+        <li class="skill-card">
+          <div class="skill-icon" aria-hidden="true">ALG</div>
+          <span class="skill-name">Algorithmique</span>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ─── FORMATION ─── -->
+    <section id="formation" aria-labelledby="formation-titre">
+      <p class="section-tag">03 / Formation</p>
+      <h2 id="formation-titre">Parcours académique</h2>
+
+      <div class="table-wrap">
+        <table aria-label="Tableau récapitulatif de la formation de Aymen Haytom">
+          <thead>
+            <tr>
+              <th scope="col">Année</th>
+              <th scope="col">Diplôme</th>
+              <th scope="col">Établissement</th>
+              <th scope="col">Spécialité</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-year">2023</td>
+              <td>Baccalauréat</td>
+              <td>Lycée (Maroc)</td>
+              <td>Filière PC – Physique-Chimie</td>
+            </tr>
+            <tr>
+              <td class="td-year">2025</td>
+              <td>DEUG</td>
+              <td>Faculté Polydisciplinaire de Sidi Bennour</td>
+              <td>Sciences Mathématiques &amp; Informatique</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── EXPÉRIENCE / PROJETS ─── -->
+    <section id="experience" aria-labelledby="experience-titre">
+      <p class="section-tag">04 / Expérience</p>
+      <h2 id="experience-titre">Projets académiques</h2>
+
+      <ul class="projects-list" role="list">
+
+        <li class="project-card">
+          <p class="project-type">Développement Web</p>
+          <h3>Site vitrine personnel</h3>
+          <p class="project-desc">
+            Conception et intégration d'un site web statique responsive présentant un portfolio
+            étudiant. Utilisation de HTML5 sémantique, CSS Grid, Flexbox et animations CSS
+            pour offrir une expérience utilisateur moderne et accessible.
+          </p>
+          <ul class="project-tags" role="list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Responsive</li>
+          </ul>
+        </li>
+
+        <li class="project-card">
+          <p class="project-type">Base de données</p>
+          <h3>Gestion d'une bibliothèque universitaire</h3>
+          <p class="project-desc">
+            Modélisation et implémentation d'une base de données relationnelle pour la gestion
+            des emprunts, des ouvrages et des membres d'une bibliothèque. Écriture de requêtes
+            SQL avancées et procédures stockées sous MySQL.
+          </p>
+          <ul class="project-tags" role="list">
+            <li>MySQL</li>
+            <li>SQL</li>
+            <li>Merise</li>
+          </ul>
+        </li>
+
+        <li class="project-card">
+          <p class="project-type">Programmation Java</p>
+          <h3>Application console de gestion d'étudiants</h3>
+          <p class="project-desc">
+            Développement d'une application Java orientée objet permettant de gérer les dossiers
+            étudiants (inscription, notes, moyennes). Application des principes de la POO :
+            héritage, encapsulation et interfaces.
+          </p>
+          <ul class="project-tags" role="list">
+            <li>Java</li>
+            <li>POO</li>
+            <li>Collections</li>
+          </ul>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact" aria-labelledby="contact-titre">
+      <p class="section-tag">05 / Contact</p>
+      <h2 id="contact-titre">Travaillons ensemble</h2>
+      <div class="contact-box">
+        <p class="contact-intro">
+          Disponible pour des projets académiques, stages ou collaborations.
+          N'hésitez pas à me contacter via l'un des canaux ci-dessous.
+        </p>
+        <ul class="contact-items" role="list">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:aymen.haytom97@gmail.com" aria-label="Envoyer un e-mail à Aymen Haytom">
+              aymen.haytom97@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a
+              href="https://github.com/DevAymen97"
+              target="_blank"
+              rel="noopener"
+              aria-label="Voir le profil GitHub de Aymen Haytom (ouvre dans un nouvel onglet)"
+            >
+              github.com/DevAymen97
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Aymen Haytom</p>
+      <p class="footer-copy">
+        &copy; <span id="annee"></span> — Tous droits réservés.
+        Conçu avec <span aria-label="passion">♥</span> au Maroc.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* Année dynamique dans le footer */
+    document.getElementById('annee').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
